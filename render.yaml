@@ -1,0 +1,31 @@
+services:
+  - type: worker
+    name: delta-trading-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: DELTA_API_KEY
+        sync: false
+      - key: DELTA_API_SECRET
+        sync: false
+      - key: TESTNET
+        value: false
+      - key: BTCUSD_PRODUCT_ID
+        value: "27"
+      - key: ETHUSD_PRODUCT_ID
+        value: "3136"
+      - key: SOLUSD_PRODUCT_ID
+        value: "14"
+      - key: CANDLE_INTERVAL
+        value: "5"
+      - key: LOOP_SLEEP_SEC
+        value: "300"
+      - key: RISK_PER_TRADE_PCT
+        value: "1.0"
+      - key: MAX_DAILY_LOSS_PCT
+        value: "5.0"
+      - key: MAX_POSITIONS
+        value: "3"
+      - key: MAX_LEVERAGE
+        value: "5"
